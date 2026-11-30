@@ -10,8 +10,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Collaboration documents: `CODEOWNERS` (review routing), `SUPPORT.md` (where to
   get help) and `GOVERNANCE.md` (how decisions are made), with links to the last
   two from the README and the contributing guide.
+- CI now publishes a CycloneDX SBOM of the `adb-tools` container image next to
+  the repository one, in the same `sbom-cyclonedx` artifact.
 
 ### Changed
+- The `container-runner` CI job no longer uses `continue-on-error`, so a failure
+  turns the workflow red. It is still not a required check.
 - The `supply-chain (SCA)` CI job (`pip-audit`) is now blocking: its
   `continue-on-error` flag is gone. A newly published advisory can stop an
   unrelated pull request until the dependency is updated or the finding is

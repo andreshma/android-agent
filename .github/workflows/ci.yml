@@ -125,10 +125,9 @@ jobs:
   container-runner:
     name: container runner (build · scan · smoke)
     runs-on: ubuntu-latest
-    # Informational, not a required check (like the emulator smoke): it builds a
-    # container image and exercises the ContainerRunner sandbox path, so a quirk
-    # of the hosted runner's Docker/USB setup must not gate an unrelated merge.
-    continue-on-error: true
+    # Not a required check, so a quirk of the hosted runner's Docker/USB setup
+    # does not gate an unrelated merge. It has no continue-on-error, though: a
+    # failure must turn the workflow red instead of hiding behind a green run.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -146,7 +145,8 @@ jobs:
 
       - name: Scan the image (Trivy)
         # Fails the step only on an unfixed CRITICAL; HIGH and below are printed
-        # for visibility. The job is advisory, so even that does not gate merges.
+        # for visibility. The job is not a required check, so even that does not
+        # gate merges.
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: android-agent/adb-tools:latest
@@ -204,7 +204,7 @@ jobs:
               sys.exit(f"FAIL: unexpected ContainerRunner failure rc={out.returncode}: {out.stderr}")
           PY
 
-      - name: Generate and upload the SBOM (CycloneDX)
+      - name: Generate the repository SBOM (CycloneDX)
         # Ship the dependency inventory as a build artifact so "are we affected
         # by CVE-X?" is answerable later (audit M11).
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
@@ -214,9 +214,21 @@ jobs:
           format: cyclonedx
           output: sbom.cdx.json
 
+      - name: Generate the image SBOM (CycloneDX)
+        # The filesystem scan above cannot see what the image installs (the
+        # Debian base, adb, fastboot), so inventory the built image as well.
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: android-agent/adb-tools:latest
+          format: cyclonedx
+          output: sbom-image.cdx.json
+
       - name: Upload SBOM artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sbom-cyclonedx
-          path: sbom.cdx.json
-          if-no-files-found: warn
+          path: |
+            sbom.cdx.json
+            sbom-image.cdx.json
+          if-no-files-found: error
