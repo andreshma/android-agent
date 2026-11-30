@@ -27,15 +27,12 @@ and how maintainers are added, see [GOVERNANCE](GOVERNANCE.md).
 ## Good first contributions
 
 See the open items in the latest [`audits/`](audits/) report and
-[CHANGELOG.md](CHANGELOG.md). The High findings and all tracked Medium/Low
-items are now addressed; good remaining candidates:
+[CHANGELOG.md](CHANGELOG.md). A good remaining candidate:
 
-- **Real-device integration test**: automate the manual checklist in
-  [docs/TESTING.md] against a device or an emulator in CI.
-- **Pin the base image by digest** in `docker/adb-tools.Dockerfile` and wire a
-  container image scan (Trivy/Grype) into the `security` CI job.
-- **Harden the allowlist argument validators** further with property-based
-  (Hypothesis) tests for the regexes.
+- **Real-device validation**: CI runs a read-only smoke test against an
+  emulator. Work through the manual checklist in
+  [docs/TESTING.md](docs/TESTING.md) on a spare physical device and automate
+  what can be automated.
 
 ## Dev setup
 
@@ -79,5 +76,7 @@ git push -u origin feature/my-change   # open a PR into develop
 
 ## Commit style
 
-Conventional Commits (`feat:`, `fix:`, `docs:`…). Add a test for anything that
-touches the allowlist or the consent gate.
+Conventional Commits (`feat:`, `fix:`, `docs:`…), without `Co-authored-by`
+trailers (older commits are an exception, see
+[ADR-0006](docs/adr/0006-keep-historical-coauthor-trailers.md)). Add a test for
+anything that touches the allowlist or the consent gate.
