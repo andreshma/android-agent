@@ -263,6 +263,7 @@ issue tracker.
 - [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) ·
   [Code of Conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md) ·
   [Releasing](RELEASING.md)
+- [Getting help](.github/SUPPORT.md) · [Governance](GOVERNANCE.md)
 
 ## License
 
