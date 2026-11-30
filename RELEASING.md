@@ -62,6 +62,11 @@ Because the project does not exist on PyPI yet, use a **pending** publisher:
    gh release create vX.Y.Z --title "vX.Y.Z" --notes-file <(sed -n '/## \[X.Y.Z\]/,/## \[/p' CHANGELOG.md)
    ```
    or write the notes inline. This does **not** publish to PyPI.
+
+   Publishing the release triggers
+   [`release-sbom.yml`](.github/workflows/release-sbom.yml), which attaches
+   `sbom-repository.cdx.json` and `sbom-image.cdx.json` as release assets. Check
+   that both are there.
 6. **(Optional, future phase)** To also publish to PyPI, run the manual workflow
    against the tag — only after the one-time PyPI setup above:
    ```bash
