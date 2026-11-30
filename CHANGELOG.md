@@ -6,6 +6,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- Collaboration documents: `CODEOWNERS` (review routing), `SUPPORT.md` (where to
+  get help) and `GOVERNANCE.md` (how decisions are made), with links to the last
+  two from the README and the contributing guide.
+
 ## [0.1.3] - 2026-11-06
 
 Security and robustness pass remediating a 360 audit and an adversarial review:

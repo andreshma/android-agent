@@ -4,6 +4,9 @@ Thanks for helping! This project is a safety-first agent for people's own
 Android devices, so a few principles are non-negotiable — everything else is
 open to discussion.
 
+Have a question? See [SUPPORT](.github/SUPPORT.md). For how decisions are made
+and how maintainers are added, see [GOVERNANCE](GOVERNANCE.md).
+
 ## Ground rules
 
 1. **Own-device scope only.** Never add anything that bypasses lock screens,
