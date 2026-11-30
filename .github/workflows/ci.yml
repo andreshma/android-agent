@@ -69,9 +69,9 @@ jobs:
   security:
     name: supply-chain (SCA)
     runs-on: ubuntu-latest
-    # Advisory, like the rest of the project's audit posture: it surfaces known
-    # vulnerabilities without blocking an unrelated change (audit M9).
-    continue-on-error: true
+    # Blocking: a required check on main and develop, so a known vulnerability in
+    # a dependency stops the merge (audit M9). The trade-off is that a newly
+    # published advisory can also block an unrelated pull request.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
