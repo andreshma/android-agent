@@ -11,6 +11,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   get help) and `GOVERNANCE.md` (how decisions are made), with links to the last
   two from the README and the contributing guide.
 
+### Changed
+- The `supply-chain (SCA)` CI job (`pip-audit`) is now blocking: its
+  `continue-on-error` flag is gone. A newly published advisory can stop an
+  unrelated pull request until the dependency is updated or the finding is
+  explicitly handled.
+
 ## [0.1.3] - 2026-11-06
 
 Security and robustness pass remediating a 360 audit and an adversarial review:
