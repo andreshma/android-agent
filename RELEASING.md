@@ -58,7 +58,7 @@ Because the project does not exist on PyPI yet, use a **pending** publisher:
 3. Move the `[Unreleased]` entries in [`CHANGELOG.md`](CHANGELOG.md) under a new
    `[X.Y.Z] - <date>` heading, add a fresh empty `[Unreleased]`, and update the
    compare links at the bottom.
-4. Commit (`release: vX.Y.Z …`), push the release branch and merge it into
+4. Commit (`chore(release): bump version to X.Y.Z`), push the release branch and merge it into
    `main` through a pull request with green CI (`main` takes no direct pushes).
 5. Create the GitHub release + tag on `main`. `--target main` matters: without
    it the tag lands on the default branch, `develop`.
