@@ -1,6 +1,9 @@
 # android-agent
 
 ![CI](https://github.com/andreshma/android-agent/actions/workflows/ci.yml/badge.svg)
+[![CodeQL](https://github.com/andreshma/android-agent/actions/workflows/codeql.yml/badge.svg)](https://github.com/andreshma/android-agent/actions/workflows/codeql.yml)
+[![Release](https://img.shields.io/github/v/release/andreshma/android-agent)](https://github.com/andreshma/android-agent/releases/latest)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/andreshma/android-agent/badge)](https://scorecard.dev/viewer/?uri=github.com/andreshma/android-agent)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
 ![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
@@ -263,6 +266,7 @@ issue tracker.
 - [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) ·
   [Code of Conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md) ·
   [Releasing](RELEASING.md)
+- [Getting help](.github/SUPPORT.md) · [Governance](GOVERNANCE.md)
 
 ## License
 

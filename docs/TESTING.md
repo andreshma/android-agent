@@ -29,7 +29,7 @@ reproduce a vendor bootloader, its data wipe, or its on-screen confirmation.
 POSIX-only (the stub needs a shebang); it is skipped on Windows, where
 image-path handling is covered by the allowlist unit tests.
 
-CI runs this matrix on **Windows and Linux** across Python 3.10–3.12, plus a
+CI runs this matrix on **Windows and Linux** across Python 3.10–3.13, plus a
 locked-install (`uv --frozen`) job and a `pip-audit` supply-chain job.
 
 ## Validation status (what has actually been exercised)

@@ -11,6 +11,7 @@ We record significant, hard-to-reverse decisions as ADRs in the
 | [0003](0003-two-phase-plan-confirm-execute.md) | Two-phase propose → confirm → execute | Accepted |
 | [0004](0004-pluggable-llm-backends.md) | Pluggable LLM backends (local + hosted) | Accepted |
 | [0005](0005-sandbox-runner-port.md) | Sandbox runner port (local + container) | Accepted |
+| [0006](0006-keep-historical-coauthor-trailers.md) | Keep the historical co-author trailers | Accepted |
 
 To add one, copy [`template.md`](template.md), take the next number, and add a
 row above.

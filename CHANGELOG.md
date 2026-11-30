@@ -6,6 +6,29 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-11-30
+
+Repository, CI and supply-chain hardening. No changes to the application code.
+
+### Added
+- Collaboration documents: `CODEOWNERS` (review routing), `SUPPORT.md` (where to
+  get help) and `GOVERNANCE.md` (how decisions are made), with links to the last
+  two from the README and the contributing guide.
+- CI now publishes a CycloneDX SBOM of the `adb-tools` container image next to
+  the repository one, in the same `sbom-cyclonedx` artifact.
+- A workflow that attaches the repository and image SBOMs to each published
+  GitHub release.
+- An OpenSSF Scorecard workflow, a `gitleaks` pre-commit hook, and README badges
+  for CodeQL, the latest release and Scorecard.
+
+### Changed
+- The `container-runner` CI job no longer uses `continue-on-error`, so a failure
+  turns the workflow red. It is still not a required check.
+- The `supply-chain (SCA)` CI job (`pip-audit`) is now blocking: its
+  `continue-on-error` flag is gone. A newly published advisory can stop an
+  unrelated pull request until the dependency is updated or the finding is
+  explicitly handled.
+
 ## [0.1.3] - 2026-11-06
 
 Security and robustness pass remediating a 360 audit and an adversarial review:
@@ -332,7 +355,8 @@ finding remediated.
   checklist); unit tests use fake bridges.
 - `ContainerRunner` image must be built/trusted by the operator.
 
-[Unreleased]: https://github.com/andreshma/android-agent/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/andreshma/android-agent/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/andreshma/android-agent/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/andreshma/android-agent/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/andreshma/android-agent/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/andreshma/android-agent/compare/v0.1.0...v0.1.1

@@ -48,7 +48,9 @@ Because the project does not exist on PyPI yet, use a **pending** publisher:
 
 ## Cutting a release
 
-1. Make sure `main` is green (all CI jobs) and the working tree is clean.
+1. Make sure `develop` is green (all CI jobs) and the working tree is clean,
+   then branch `release/X.Y.Z` from it (see the branching model in
+   [CONTRIBUTING.md](CONTRIBUTING.md#branching-model-gitflow)).
 2. Bump `version` in [`pyproject.toml`](pyproject.toml) and regenerate the lock:
    ```bash
    uv lock
@@ -56,12 +58,21 @@ Because the project does not exist on PyPI yet, use a **pending** publisher:
 3. Move the `[Unreleased]` entries in [`CHANGELOG.md`](CHANGELOG.md) under a new
    `[X.Y.Z] - <date>` heading, add a fresh empty `[Unreleased]`, and update the
    compare links at the bottom.
-4. Commit (`release: vX.Y.Z …`) and push `main`.
-5. Create the GitHub release + tag:
+4. Commit (`chore(release): bump version to X.Y.Z`), push the release branch and merge it into
+   `main` through a pull request with green CI (`main` takes no direct pushes).
+5. Create the GitHub release + tag on `main`. `--target main` matters: without
+   it the tag lands on the default branch, `develop`.
    ```bash
-   gh release create vX.Y.Z --title "vX.Y.Z" --notes-file <(sed -n '/## \[X.Y.Z\]/,/## \[/p' CHANGELOG.md)
+   gh release create vX.Y.Z --target main --title "vX.Y.Z" --notes-file <(sed -n '/## \[X.Y.Z\]/,/## \[/p' CHANGELOG.md)
    ```
    or write the notes inline. This does **not** publish to PyPI.
+
+   Publishing the release triggers
+   [`release-sbom.yml`](.github/workflows/release-sbom.yml), which attaches
+   `sbom-repository.cdx.json` and `sbom-image.cdx.json` as release assets. Check
+   that both are there.
+
+   Then merge `main` back into `develop` through a pull request.
 6. **(Optional, future phase)** To also publish to PyPI, run the manual workflow
    against the tag — only after the one-time PyPI setup above:
    ```bash
