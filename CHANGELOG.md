@@ -12,6 +12,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   two from the README and the contributing guide.
 - CI now publishes a CycloneDX SBOM of the `adb-tools` container image next to
   the repository one, in the same `sbom-cyclonedx` artifact.
+- A workflow that attaches the repository and image SBOMs to each published
+  GitHub release.
+- An OpenSSF Scorecard workflow, a `gitleaks` pre-commit hook, and README badges
+  for CodeQL, the latest release and Scorecard.
 
 ### Changed
 - The `container-runner` CI job no longer uses `continue-on-error`, so a failure
