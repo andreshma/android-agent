@@ -6,6 +6,14 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Security
+- The command allowlist matched keys against the arguments joined into one
+  string. When one argument held several words, the arguments after it could
+  skip validation and reach `adb shell`, with the risk level of the matched key
+  (including "none" for read-only keys). Shell metacharacters were still
+  rejected. Keys now match one word per argument, and whitespace inside an
+  `adb shell` argument is denied. Affects 0.1.0 through 0.1.4.
+
 ## [0.1.4] - 2026-11-30
 
 Repository, CI and supply-chain hardening. No changes to the application code.

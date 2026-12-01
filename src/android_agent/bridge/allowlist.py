@@ -156,25 +156,25 @@ def _strip_selector(argv: list[str]) -> list[str]:
     return rest
 
 
+def _key_tokens(key: str) -> list[str]:
+    """The argv tokens a key stands for, one word per token."""
+    if key.startswith("shell:"):
+        return ["shell", *key[len("shell:") :].split()]
+    return key.split()
+
+
 def _match_key(tool: str, rest: list[str]) -> str | None:
-    """Longest allowlist key that prefixes ``rest`` (selector already stripped)."""
-    allowed = _TOOLS.get(tool, {})
-    if rest and rest[0] == "shell":
-        prefix = "shell:" + " ".join(rest[1:])
-    else:
-        prefix = " ".join(rest)
-    for key in sorted(allowed, key=len, reverse=True):
-        if prefix == key or prefix.startswith(key + " "):
+    """Longest allowlist key whose tokens open ``rest`` (selector already stripped).
+
+    Tokens are compared one by one, never as a joined string: a single token such
+    as ``"dumpsys batterystats"`` must not match, because the tail would then
+    start at the wrong index and skip the argument validators.
+    """
+    for key in sorted(_TOOLS.get(tool, {}), key=len, reverse=True):
+        tokens = _key_tokens(key)
+        if rest[: len(tokens)] == tokens:
             return key
     return None
-
-
-def _key_token_count(key: str) -> int:
-    """How many argv tokens the matched key consumes."""
-    if key.startswith("shell:"):
-        sub = key[len("shell:") :]
-        return 1 + (len(sub.split()) if sub else 0)
-    return len(key.split())
 
 
 def validate(command: list[str]) -> str:
@@ -197,6 +197,11 @@ def validate(command: list[str]) -> str:
     if rest and rest[0] == "shell" and any(_META.search(tok) for tok in rest[1:]):
         raise CommandDenied("shell-significant characters are not allowed in an adb shell argument")
 
+    # The device splits the joined string again, so a token holding whitespace
+    # would become several words there while counting as one here.
+    if rest and rest[0] == "shell" and any(c.isspace() for tok in rest[1:] for c in tok):
+        raise CommandDenied("whitespace is not allowed inside an adb shell argument")
+
     key = _match_key(tool, rest)
     if key is None:
         raise CommandDenied(
@@ -204,7 +209,7 @@ def validate(command: list[str]) -> str:
         )
     full_key = f"{tool}:{key}"
 
-    tail = rest[_key_token_count(key) :]
+    tail = rest[len(_key_tokens(key)) :]
     validator = _ARGS.get(full_key)
     if validator is None or not validator(tail):
         raise CommandDenied(f"arguments not permitted for {full_key}: {' '.join(tail) or '(none)'}")
