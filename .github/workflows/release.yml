@@ -29,20 +29,21 @@ jobs:
       # Actions pinned by commit SHA (audit M9); the comment records the tag.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           python-version: "3.12"
 
+      - name: Install the locked build tools
+        run: uv sync --locked --only-group release
+
       - name: Build sdist and wheel
-        run: |
-          python -m pip install --upgrade pip build
-          python -m build
+        # --no-isolation uses the hash-pinned hatchling from uv.lock instead of
+        # downloading an unpinned build backend into a temporary environment.
+        run: uv run --no-sync python -m build --no-isolation
 
       - name: Check the built distributions
-        run: |
-          python -m pip install --upgrade twine
-          twine check dist/*
+        run: uv run --no-sync twine check dist/*
 
       - name: Publish to PyPI (Trusted Publishing — no token)
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

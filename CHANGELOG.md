@@ -6,6 +6,16 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- CI, Cuttlefish and PyPI workflows install from `uv.lock`, which pins every
+  artifact by hash. `pip-audit` and the build tools are now dependency groups in
+  that lock, and `pip-audit` audits the locked versions (ADR-0007).
+- Dependabot uses the `uv` ecosystem so its updates refresh the lockfile.
+
+### Fixed
+- The locked-install CI job used `uv sync --frozen`, which does not detect a
+  stale `uv.lock`. It now uses `--locked`.
+
 ### Security
 - The command allowlist matched keys against the arguments joined into one
   string. When one argument held several words, the arguments after it could

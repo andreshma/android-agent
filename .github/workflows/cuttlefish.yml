@@ -49,15 +49,15 @@ jobs:
           printf '%s' "$BRANCH" | grep -Eq '^[A-Za-z0-9._-]+$' || { echo "::error::bad branch input"; exit 1; }
           printf '%s' "$DEVICE" | grep -Eq '^[A-Za-z0-9._-]+$' || { echo "::error::bad device input"; exit 1; }
 
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           python-version: "3.12"
 
       - name: Install android-agent + a host fastboot/adb
         run: |
-          python -m pip install --upgrade pip
-          pip install -e .
+          uv sync --locked
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
           # A host-side fastboot/adb for the agent to drive (separate from the
           # Cuttlefish host package's own adb).
           sudo apt-get update
@@ -92,8 +92,8 @@ jobs:
           set -euxo pipefail
           mkdir -p "$CF_HOME"
           TARGET="${DEVICE}-userdebug"
-          VERSION=$(curl -fsSL "https://ci.android.com/builds/branches/${BRANCH}/status.json" \
-            | python3 -c "import sys,json;d=json.load(sys.stdin);print(next(t for t in d['targets'] if t['name']=='${TARGET}')['last_known_good_build'])")
+          curl -fsSL "https://ci.android.com/builds/branches/${BRANCH}/status.json" -o status.json
+          VERSION=$(python3 -I -c "import sys,json;d=json.load(open('status.json'));print(next(t for t in d['targets'] if t['name']==sys.argv[1])['last_known_good_build'])" "$TARGET")
           echo "Resolved build: $VERSION"
           BASE="https://ci.android.com/builds/submitted/${VERSION}/${TARGET}/latest/raw"
           curl -fL "${BASE}/${DEVICE}-img-${VERSION}.zip" -o img.zip
