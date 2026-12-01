@@ -6,6 +6,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- `.bestpractices.json` with proposed answers for the OpenSSF Best Practices
+  badge, and a general test policy in the contributing guide.
+
 ## [0.1.5] - 2026-11-30
 
 Security release: fixes argument validation in the command allowlist. Upgrade

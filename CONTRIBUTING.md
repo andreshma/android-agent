@@ -78,5 +78,10 @@ git push -u origin feature/my-change   # open a PR into develop
 
 Conventional Commits (`feat:`, `fix:`, `docs:`…), without `Co-authored-by`
 trailers (older commits are an exception, see
-[ADR-0006](docs/adr/0006-keep-historical-coauthor-trailers.md)). Add a test for
-anything that touches the allowlist or the consent gate.
+[ADR-0006](docs/adr/0006-keep-historical-coauthor-trailers.md)).
+
+## Tests
+
+New functionality comes with automated tests in the same pull request, and a bug
+fix comes with a test that fails without it. This is mandatory for anything that
+touches the allowlist or the consent gate.
