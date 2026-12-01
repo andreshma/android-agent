@@ -1,0 +1,34 @@
+name: Fuzz
+
+# Short coverage-guided run against the command allowlist. Not a required check.
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  allowlist:
+    name: fuzz (allowlist)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.12"
+
+      - name: Install from the lockfile
+        run: uv sync --locked --group fuzz
+
+      - name: Fuzz the allowlist
+        run: uv run --no-sync python fuzz/fuzz_allowlist.py -max_total_time=90

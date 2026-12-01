@@ -6,6 +6,35 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-11-30
+
+Security release: fixes argument validation in the command allowlist. Upgrade
+from any earlier version.
+
+### Added
+- Coverage-guided fuzzing of the command allowlist with Atheris, run in CI (not
+  a required check).
+- Releases get a signed build provenance for their SBOMs, attached as
+  `sbom-provenance.intoto.jsonl`. It applies from the next release on.
+
+### Changed
+- CI, Cuttlefish and PyPI workflows install from `uv.lock`, which pins every
+  artifact by hash. `pip-audit` and the build tools are now dependency groups in
+  that lock, and `pip-audit` audits the locked versions (ADR-0007).
+- Dependabot uses the `uv` ecosystem so its updates refresh the lockfile.
+
+### Fixed
+- The locked-install CI job used `uv sync --frozen`, which does not detect a
+  stale `uv.lock`. It now uses `--locked`.
+
+### Security
+- The command allowlist matched keys against the arguments joined into one
+  string. When one argument held several words, the arguments after it could
+  skip validation and reach `adb shell`, with the risk level of the matched key
+  (including "none" for read-only keys). Shell metacharacters were still
+  rejected. Keys now match one word per argument, and whitespace inside an
+  `adb shell` argument is denied. Affects 0.1.0 through 0.1.4.
+
 ## [0.1.4] - 2026-11-30
 
 Repository, CI and supply-chain hardening. No changes to the application code.
@@ -355,7 +384,8 @@ finding remediated.
   checklist); unit tests use fake bridges.
 - `ContainerRunner` image must be built/trusted by the operator.
 
-[Unreleased]: https://github.com/andreshma/android-agent/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/andreshma/android-agent/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/andreshma/android-agent/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/andreshma/android-agent/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/andreshma/android-agent/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/andreshma/android-agent/compare/v0.1.1...v0.1.2

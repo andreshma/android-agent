@@ -25,33 +25,42 @@ jobs:
       # Actions pinned by commit SHA (audit M9); the comment records the tag.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           python-version: ${{ matrix.python-version }}
-          cache: pip
 
       - name: Install
         # Install the anthropic extra too, so the hosted adapter is importable
-        # and covered in CI (audit L8).
-        run: python -m pip install --upgrade pip && pip install -e ".[dev,anthropic]"
+        # and covered in CI (audit L8). Everything comes from uv.lock, which pins
+        # each artifact by hash (ADR-0007).
+        run: uv sync --locked --extra dev --extra anthropic
+
+      - name: Check the interpreter matches the matrix
+        env:
+          EXPECTED: ${{ matrix.python-version }}
+        run: >-
+          uv run --no-sync python -c "import os, sys; v = '%d.%d' % sys.version_info[:2];
+          sys.exit(0 if v == os.environ['EXPECTED'] else 'wrong Python: ' + v)"
 
       - name: Lint (ruff)
-        run: ruff check .
+        run: uv run --no-sync ruff check .
 
       - name: Format check (ruff)
         # Scope to Python source only: ruff's handling of code blocks embedded in
         # Markdown varies across ruff versions, which would make this check flap
         # on a formatter bump unrelated to our code (audit L8).
-        run: ruff format --check src tests scripts
+        run: uv run --no-sync ruff format --check src tests scripts
 
       - name: Type check (mypy)
-        run: mypy src
+        run: uv run --no-sync mypy src
 
       - name: Test (with coverage floor)
-        run: pytest -q
+        run: uv run --no-sync pytest -q
 
   lockfile:
+    # The name is a required check in branch protection, so it keeps the old
+    # flag. The command uses --locked: --frozen does not detect a stale lockfile.
     name: locked install (uv --frozen)
     runs-on: ubuntu-latest
     steps:
@@ -61,10 +70,10 @@ jobs:
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 
       - name: Sync from the lockfile (fails if uv.lock is stale)
-        run: uv sync --all-extras --frozen
+        run: uv sync --all-extras --locked
 
       - name: Test against the locked environment
-        run: uv run pytest -q
+        run: uv run --no-sync pytest -q
 
   security:
     name: supply-chain (SCA)
@@ -75,18 +84,19 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           python-version: "3.12"
 
       - name: Install project + pip-audit
-        run: python -m pip install --upgrade pip && pip install -e ".[anthropic]" pip-audit
+        # Audits the locked versions, the ones CI tests and Dependabot updates.
+        run: uv sync --locked --extra anthropic --group audit
 
       - name: Audit dependencies (pip-audit)
         # --skip-editable skips this project's own local install (not on PyPI);
         # a real vulnerability in a third-party dependency still fails the step.
-        run: pip-audit --skip-editable
+        run: uv run --no-sync pip-audit --skip-editable
 
   emulator-smoke:
     name: emulator smoke (real adb)
@@ -94,14 +104,13 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           python-version: "3.12"
-          cache: pip
 
       - name: Install
-        run: python -m pip install --upgrade pip && pip install -e .
+        run: uv sync --locked
 
       - name: Enable KVM (required by the Android emulator)
         run: |
@@ -120,7 +129,7 @@ jobs:
           arch: x86_64
           target: default
           disable-animations: true
-          script: python scripts/emulator_smoke.py
+          script: uv run --no-sync python scripts/emulator_smoke.py
 
   container-runner:
     name: container runner (build · scan · smoke)
@@ -131,14 +140,13 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           python-version: "3.12"
-          cache: pip
 
       - name: Install
-        run: python -m pip install --upgrade pip && pip install -e .
+        run: uv sync --locked
 
       - name: Build the adb-tools sandbox image
         run: docker build -t android-agent/adb-tools:latest -f docker/adb-tools.Dockerfile .
@@ -178,7 +186,7 @@ jobs:
         # device-node error (which proves the ContainerRunner built a correct
         # docker invocation and reached device attachment); fail on anything else.
         run: |
-          python - <<'PY'
+          uv run --no-sync python - <<'PY'
           import sys
           from android_agent.bridge.device import Bridge
           from android_agent.bridge.sandbox import ContainerRunner

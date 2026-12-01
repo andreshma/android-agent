@@ -1,6 +1,7 @@
 version: 2
 updates:
-  - package-ecosystem: pip
+  # uv, not pip: CI installs with --locked, so updates must refresh uv.lock.
+  - package-ecosystem: uv
     directory: "/"
     schedule:
       interval: weekly
