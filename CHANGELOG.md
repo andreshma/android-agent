@@ -6,6 +6,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-11-30
+
+Security release: fixes argument validation in the command allowlist. Upgrade
+from any earlier version.
+
 ### Added
 - Coverage-guided fuzzing of the command allowlist with Atheris, run in CI (not
   a required check).
@@ -379,7 +384,8 @@ finding remediated.
   checklist); unit tests use fake bridges.
 - `ContainerRunner` image must be built/trusted by the operator.
 
-[Unreleased]: https://github.com/andreshma/android-agent/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/andreshma/android-agent/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/andreshma/android-agent/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/andreshma/android-agent/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/andreshma/android-agent/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/andreshma/android-agent/compare/v0.1.1...v0.1.2
