@@ -36,6 +36,10 @@ locked-install job and a `pip-audit` supply-chain job. Every job installs from
 keeps its old name, `locked install (uv --frozen)`, because branch protection
 requires it by name.
 
+The command allowlist is also fuzzed with [Atheris](https://github.com/google/atheris)
+(`fuzz/fuzz_allowlist.py`; Linux x86-64, Python 3.12 or later) for a short time on
+pull requests, on `develop` and weekly. It is not a required check.
+
 ## Validation status (what has actually been exercised)
 
 Being precise about what has and hasn't been run against a real device, so the

@@ -7,6 +7,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- Coverage-guided fuzzing of the command allowlist with Atheris, run in CI (not
+  a required check).
 - Releases get a signed build provenance for their SBOMs, attached as
   `sbom-provenance.intoto.jsonl`. It applies from the next release on.
 

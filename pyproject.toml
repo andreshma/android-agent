@@ -41,6 +41,7 @@ release = [
   "hatchling>=1.25; python_version >= '3.12'",
   "twine>=5; python_version >= '3.12'",
 ]
+fuzz = ["atheris>=3.1; python_version >= '3.12' and sys_platform == 'linux' and platform_machine == 'x86_64'"]
 
 [project.scripts]
 android-agent = "android_agent.cli:app"
