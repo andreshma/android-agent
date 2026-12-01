@@ -6,6 +6,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- Releases get a signed build provenance for their SBOMs, attached as
+  `sbom-provenance.intoto.jsonl`. It applies from the next release on.
+
 ### Changed
 - CI, Cuttlefish and PyPI workflows install from `uv.lock`, which pins every
   artifact by hash. `pip-audit` and the build tools are now dependency groups in
