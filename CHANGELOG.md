@@ -6,6 +6,22 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- Coverage-guided fuzzing of the command allowlist with Atheris, run in CI (not
+  a required check).
+- Releases get a signed build provenance for their SBOMs, attached as
+  `sbom-provenance.intoto.jsonl`. It applies from the next release on.
+
+### Changed
+- CI, Cuttlefish and PyPI workflows install from `uv.lock`, which pins every
+  artifact by hash. `pip-audit` and the build tools are now dependency groups in
+  that lock, and `pip-audit` audits the locked versions (ADR-0007).
+- Dependabot uses the `uv` ecosystem so its updates refresh the lockfile.
+
+### Fixed
+- The locked-install CI job used `uv sync --frozen`, which does not detect a
+  stale `uv.lock`. It now uses `--locked`.
+
 ### Security
 - The command allowlist matched keys against the arguments joined into one
   string. When one argument held several words, the arguments after it could

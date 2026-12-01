@@ -69,8 +69,12 @@ Because the project does not exist on PyPI yet, use a **pending** publisher:
 
    Publishing the release triggers
    [`release-sbom.yml`](.github/workflows/release-sbom.yml), which attaches
-   `sbom-repository.cdx.json` and `sbom-image.cdx.json` as release assets. Check
-   that both are there.
+   `sbom-repository.cdx.json`, `sbom-image.cdx.json` and their signed provenance,
+   `sbom-provenance.intoto.jsonl`, as release assets. Check that all three are
+   there. To verify a downloaded SBOM:
+   ```bash
+   gh attestation verify sbom-image.cdx.json --repo andreshma/android-agent
+   ```
 
    Then merge `main` back into `develop` through a pull request.
 6. **(Optional, future phase)** To also publish to PyPI, run the manual workflow

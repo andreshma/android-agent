@@ -30,7 +30,15 @@ POSIX-only (the stub needs a shebang); it is skipped on Windows, where
 image-path handling is covered by the allowlist unit tests.
 
 CI runs this matrix on **Windows and Linux** across Python 3.10–3.13, plus a
-locked-install (`uv --frozen`) job and a `pip-audit` supply-chain job.
+locked-install job and a `pip-audit` supply-chain job. Every job installs from
+`uv.lock` with `uv sync --locked`, which fails when the lockfile is stale (see
+[ADR-0007](adr/0007-ci-installs-from-lockfile.md)). The locked-install check
+keeps its old name, `locked install (uv --frozen)`, because branch protection
+requires it by name.
+
+The command allowlist is also fuzzed with [Atheris](https://github.com/google/atheris)
+(`fuzz/fuzz_allowlist.py`; Linux x86-64, Python 3.12 or later) for a short time on
+pull requests, on `develop` and weekly. It is not a required check.
 
 ## Validation status (what has actually been exercised)
 

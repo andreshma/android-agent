@@ -48,8 +48,9 @@ See [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) for the full STRIDE analysis.
 
 **Please do not open a public issue for security vulnerabilities.**
 
-Use GitHub's **private vulnerability reporting** ("Report a vulnerability" under
-the Security tab), or email the maintainers listed in the repository.
+Use GitHub's **private vulnerability reporting**:
+[report a vulnerability](https://github.com/andreshma/android-agent/security/advisories/new)
+(also under the **Security** tab). It is the project's only private channel.
 
 Please include:
 
