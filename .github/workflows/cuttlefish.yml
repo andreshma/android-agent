@@ -50,7 +50,7 @@ jobs:
           printf '%s' "$DEVICE" | grep -Eq '^[A-Za-z0-9._-]+$' || { echo "::error::bad device input"; exit 1; }
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.12"
 
